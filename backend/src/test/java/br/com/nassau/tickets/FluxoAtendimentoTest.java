@@ -103,6 +103,21 @@ class FluxoAtendimentoTest {
     }
 
     @Test
+    void previsaoDaFilaSegueAMesmaOrdemDaChamada() throws Exception {
+        emitir("SG"); emitir("SG"); emitir("SE"); emitir("SP"); emitir("SP");
+        JsonNode prev = json(mvc.perform(get("/api/senhas/proximas")).andExpect(status().isOk()).andReturn());
+        List<String> previstos = new ArrayList<>();
+        previstos.add(prev.get("proxima").get("tipo").asText());
+        prev.get("proximas").forEach(s -> previstos.add(s.get("tipo").asText()));
+        assertThat(previstos).containsExactly("SP", "SE", "SP", "SG", "SG");
+        assertThat(prev.get("totalAguardando").asInt()).isEqualTo(5);
+
+        // A senha chamada de verdade é a mesma que a previsão indicou como próxima
+        String previstaCodigo = prev.get("proxima").get("codigo").asText();
+        assertThat(chamar(1).get("codigo").asText()).isEqualTo(previstaCodigo);
+    }
+
+    @Test
     void naoComparecimentoExigeDuasChamadasEPainelMostraUltimaChamada() throws Exception {
         emitir("SG");
         long id = chamar(1).get("id").asLong();

@@ -82,6 +82,14 @@ public final class Dtos {
     public record SenhaEmitidaResponse(Long id, String codigo, String numeroCurto, TipoSenha tipo,
                                        String tipoDescricao, LocalDateTime emitidaEm, long aFrenteDoMesmoTipo) { }
 
+    /** Senha na previsão de chamada (posição 1 = próxima). */
+    public record SenhaFilaResponse(int posicao, String codigo, String numeroCurto, TipoSenha tipo,
+                                    String tipoDescricao, LocalDateTime emitidaEm) { }
+
+    /** Previsão da ordem de chamada, calculada com a regra de prioridade sobre a fila atual. */
+    public record ProximasResponse(SenhaFilaResponse proxima, List<SenhaFilaResponse> proximas,
+                                   long totalAguardando, LocalDateTime atualizadoEm) { }
+
     public record FilaResponse(LocalDate data, Map<TipoSenha, Long> aguardandoPorTipo, long totalAguardando) { }
 
     public record EventoResponse(StatusSenha statusAnterior, StatusSenha statusNovo, LocalDateTime ocorridoEm,

@@ -1,6 +1,8 @@
 package br.com.nassau.tickets.web;
 
 import br.com.nassau.tickets.service.EmissaoService;
+import br.com.nassau.tickets.service.PrevisaoFilaService;
+import br.com.nassau.tickets.web.dto.Dtos.ProximasResponse;
 import br.com.nassau.tickets.web.dto.Dtos.EmitirSenhaRequest;
 import br.com.nassau.tickets.web.dto.Dtos.EventoResponse;
 import br.com.nassau.tickets.web.dto.Dtos.FilaResponse;
@@ -18,9 +20,17 @@ import java.util.List;
 public class SenhaController {
 
     private final EmissaoService emissao;
+    private final PrevisaoFilaService previsao;
 
-    public SenhaController(EmissaoService emissao) {
+    public SenhaController(EmissaoService emissao, PrevisaoFilaService previsao) {
         this.emissao = emissao;
+        this.previsao = previsao;
+    }
+
+    /** Previsão da próxima senha e das seguintes (ordem estimada pela regra de prioridade). */
+    @GetMapping("/proximas")
+    public ProximasResponse proximas(@RequestParam(defaultValue = "10") int limite) {
+        return previsao.prever(Math.clamp(limite, 1, 50));
     }
 
     @PostMapping
