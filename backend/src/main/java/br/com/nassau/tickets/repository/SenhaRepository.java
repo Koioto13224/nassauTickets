@@ -21,6 +21,9 @@ public interface SenhaRepository extends JpaRepository<Senha, Long> {
     Optional<Senha> findFirstByDataReferenciaAndTipoAndStatusOrderBySequenciaAsc(
             LocalDate data, TipoSenha tipo, StatusSenha status);
 
+    List<Senha> findByDataReferenciaAndTipoAndStatusOrderBySequenciaAsc(
+            LocalDate data, TipoSenha tipo, StatusSenha status);
+
     long countByDataReferenciaAndTipoAndStatus(LocalDate data, TipoSenha tipo, StatusSenha status);
 
     List<Senha> findByGuicheIdAndStatusIn(Long guicheId, Collection<StatusSenha> status);
