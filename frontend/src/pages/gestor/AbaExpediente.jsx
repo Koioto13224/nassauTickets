@@ -68,10 +68,6 @@ export default function AbaExpediente() {
 
       <form className="cartao formulario" onSubmit={simular}>
         <h2>Simular um dia</h2>
-        <p className="dica">
-          Gera um dia de atendimento fictício (com cerca de 5% de não comparecimento) para testar os relatórios.
-          Só aceita datas anteriores a hoje.
-        </p>
         <label>
           Data <small>(vazio = ontem)</small>
           <input type="date" value={simulacao.data} onChange={(e) => setSimulacao({ ...simulacao, data: e.target.value })} />

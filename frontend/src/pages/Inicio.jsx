@@ -8,10 +8,7 @@ import { usePolling } from '../hooks/usePolling'
 import { api } from '../services/api'
 import { hora, TIPOS } from '../utils/formatar'
 
-/**
- * Tela principal: botão "Emitir senha", a próxima senha a ser chamada
- * e, abaixo, as próximas senhas que ainda aguardam chamada.
- */
+
 export default function Inicio() {
   const [escolhendo, setEscolhendo] = useState(false)
   const previsao = usePolling(() => api.proximas(10), 3000)
@@ -40,7 +37,6 @@ export default function Inicio() {
             </div>
             <Alerta aoFechar={emissao.limparErro}>{emissao.erro}</Alerta>
             <EscolhaTipoSenha aoEscolher={emissao.emitir} desabilitado={emissao.emitindo} compacto />
-            <p className="dica">Nenhum dado pessoal é solicitado. A senha é anônima.</p>
           </div>
         ) : (
           <button type="button" className="botao-emitir" onClick={() => setEscolhendo(true)}>
@@ -92,9 +88,6 @@ export default function Inicio() {
         {dados && dados.totalAguardando > proximas.length + (proxima ? 1 : 0) && (
           <p className="dica">E mais {dados.totalAguardando - proximas.length - 1} senha(s) na fila.</p>
         )}
-        <p className="dica nota-previsao">
-          Ordem prevista pela regra de prioridade (SP → SE/SG → SP...). Uma nova senha prioritária pode alterar a ordem.
-        </p>
       </section>
     </main>
   )

@@ -9,7 +9,6 @@ import { duracaoDesde, gravarStorage, hora, lerStorage, STATUS, TIPOS } from '..
 
 const CHAVE_GUICHE = 'nassauTickets.guiche'
 
-/** Tela do Agente Atendente no guichê. */
 export default function Guiche() {
   const [guicheId, setGuicheId] = useState(() => lerStorage(CHAVE_GUICHE, null))
   const [mensagem, setMensagem] = useState(null)
@@ -30,7 +29,6 @@ export default function Guiche() {
     setMensagem(null)
   }
 
-  /** Executa uma ação do atendimento e atualiza a tela. */
   async function executar(acao, textoSucesso) {
     setOcupado(true)
     setMensagem(null)
@@ -155,10 +153,6 @@ export default function Guiche() {
           <aside className="cartao guiche-fila">
             <h2>Fila de espera</h2>
             <ResumoFila fila={fila.dados} />
-            <p className="dica">
-              Ordem de chamada: SP → SE/SG → SP → SE/SG. Depois de duas chamadas sem comparecimento,
-              a senha é considerada abandonada.
-            </p>
           </aside>
         </div>
       )}

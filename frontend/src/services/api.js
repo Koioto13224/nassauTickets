@@ -9,7 +9,7 @@ export class ApiError extends Error {
     this.campos = campos
   }
 
-  /** true quando o backend (ou o banco) está fora do ar. */
+
   get indisponivel() {
     return this.status === 0 || this.status === 502 || this.status === 503 || this.status === 504
   }
@@ -54,7 +54,7 @@ async function requisicao(metodo, caminho, corpo) {
 
   if (!resposta.ok) {
     if (resposta.status === 401 && tokenAtual && aoSessaoExpirar) aoSessaoExpirar()
-    // Sem corpo JSON e erro 5xx: o proxy não alcançou o backend
+ 
     if (!dados && resposta.status >= 500) {
       throw new ApiError(503, 'Servidor indisponível no momento. Tentando reconectar...')
     }

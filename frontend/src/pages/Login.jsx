@@ -9,7 +9,6 @@ const PERFIS = [
   { id: 'GESTOR', titulo: 'Gestor', descricao: 'Relatórios, usuários e guichês', destino: '/gestor' },
 ]
 
-/** Login: primeiro escolhe-se o perfil (atendente ou gestor), depois informa-se login e senha. */
 export default function Login({ perfilInicial = 'ATENDENTE' }) {
   const { login, logout, aviso } = useAuth()
   const [perfil, setPerfil] = useState(perfilInicial)
@@ -29,7 +28,6 @@ export default function Login({ perfilInicial = 'ATENDENTE' }) {
     setErro(null)
     try {
       const usuario = await login(form.login, form.senha)
-      // O gestor também pode entrar como atendente; o atendente não pode entrar como gestor
       if (perfil === 'GESTOR' && usuario.perfil !== 'GESTOR') {
         logout()
         setErro('Este usuário não tem perfil de gestor. Entre como atendente.')
