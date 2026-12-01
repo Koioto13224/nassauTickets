@@ -8,13 +8,8 @@ import { gravarStorage, hora, lerStorage, TIPOS } from '../utils/formatar'
 
 const CHAVE_CACHE = 'nassauTickets.painel'
 
-/** Identifica uma chamada: muda quando há nova chamada ou "chamar novamente". */
 const chaveChamada = (c) => (c ? `${c.codigo}|${c.chamadaEm}` : null)
 
-/**
- * Painel da sala de espera: mostra as 5 últimas senhas chamadas (nunca a próxima).
- * Se o backend cair, continua exibindo as últimas chamadas conhecidas.
- */
 export default function Painel() {
   const agora = useRelogio()
   const [somAtivo, setSomAtivo] = useState(false)
@@ -51,7 +46,6 @@ export default function Painel() {
   function alternarSom() {
     const ativar = !somAtivo
     setSomAtivo(ativar)
-    // O navegador só libera áudio depois de uma interação do usuário
     if (ativar && atual) anunciar(atual.mensagemAudio)
   }
 

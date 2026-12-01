@@ -1,6 +1,6 @@
 /* Base, cores e tipografia do nassauTickets */
 :root {
-  --fundo: #f5f7fa;
+  --fundo: #ffffff;
   --superficie: #ffffff;
   --superficie-2: #eef2f6;
   --texto: #1c2733;
@@ -35,7 +35,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fundo: #0f161d;
+    --fundo: #000000;
     --superficie: #17212b;
     --superficie-2: #1f2c38;
     --texto: #e6edf3;

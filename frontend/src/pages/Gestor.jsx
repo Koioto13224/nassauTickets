@@ -11,7 +11,6 @@ const ABAS = [
   { id: 'expediente', rotulo: 'Expediente', Componente: AbaExpediente },
 ]
 
-/** Área do perfil gestor: relatórios e cadastros. */
 export default function Gestor() {
   const [aba, setAba] = useState('relatorios')
   const { Componente } = ABAS.find((a) => a.id === aba)

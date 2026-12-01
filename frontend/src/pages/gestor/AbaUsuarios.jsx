@@ -6,7 +6,6 @@ import { api } from '../../services/api'
 
 const VAZIO = { nome: '', login: '', senha: '', perfil: 'ATENDENTE' }
 
-/** Cadastro de atendentes e gestores. */
 export default function AbaUsuarios() {
   const { usuario: logado } = useAuth()
   const { dados: usuarios, erro: erroLista, recarregar } = usePolling(api.usuarios, 30000)
