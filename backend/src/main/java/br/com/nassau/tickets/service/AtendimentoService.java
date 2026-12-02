@@ -58,7 +58,7 @@ public class AtendimentoService {
         liberarGuiche(guiche, atendente, agora);
 
         LocalDate hoje = agora.toLocalDate();
-        for (TipoSenha tipo : PoliticaPrioridade.ordemDeBusca(controle.getUltimoTipoChamado())) {
+        for (TipoSenha tipo : PoliticaPrioridade.ordemDeBusca(controle.ultimoTipoChamadoEm(hoje))) {
             Optional<Senha> candidata = senhas.findFirstByDataReferenciaAndTipoAndStatusOrderBySequenciaAsc(
                     hoje, tipo, StatusSenha.AGUARDANDO);
             if (candidata.isPresent()) {

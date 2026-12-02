@@ -54,7 +54,7 @@ public class PrevisaoFilaService {
         }
 
         TipoSenha ultimo = controleFila.findById(ControleFila.ID_UNICO)
-                .map(ControleFila::getUltimoTipoChamado).orElse(null);
+                .map(c -> c.ultimoTipoChamadoEm(hoje)).orElse(null);
         List<SenhaFilaResponse> ordem = new ArrayList<>();
         while (ordem.size() < limite) {
             Senha proxima = null;

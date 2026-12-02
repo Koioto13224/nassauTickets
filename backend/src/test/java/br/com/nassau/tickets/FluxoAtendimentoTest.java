@@ -118,6 +118,18 @@ class FluxoAtendimentoTest {
     }
 
     @Test
+    void ultimaChamadaDeOutroDiaNaoInfluenciaPrimeiraChamadaDeHoje() throws Exception {
+        // Ontem a última senha chamada foi uma SP
+        jdbc.update("UPDATE controle_fila SET ultimo_tipo_chamado = 'SP', atualizado_em = now() - interval '1 day'");
+        emitir("SE");
+        emitir("SP");
+
+        JsonNode prev = json(mvc.perform(get("/api/senhas/proximas")).andExpect(status().isOk()).andReturn());
+        assertThat(prev.get("proxima").get("tipo").asText()).isEqualTo("SP");
+        assertThat(chamar(1).get("tipo").asText()).isEqualTo("SP");
+    }
+
+    @Test
     void naoComparecimentoExigeDuasChamadasEPainelMostraUltimaChamada() throws Exception {
         emitir("SG");
         long id = chamar(1).get("id").asLong();
